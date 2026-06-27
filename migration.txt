@@ -1,0 +1,4 @@
+-- Ajouter la colonne role à users (si elle n'existe pas)
+ALTER TABLE `users` ADD COLUMN IF NOT EXISTS `role` ENUM('user','admin') NOT NULL DEFAULT 'user';
+-- Donner le rôle admin à l'utilisateur id=1 (Manu)
+UPDATE `users` SET `role` = 'admin' WHERE `id` = 1;
